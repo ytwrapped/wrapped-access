@@ -52,6 +52,20 @@ main:has(#checking:not([hidden])) .happy{animation:blink 2.8s ease-in-out infini
 @keyframes tear{from{transform:translateY(-5px);opacity:0}to{transform:translateY(4px);opacity:1}}
 }
 @media(max-height:700px){.visit{width:195px;margin-top:8px}main{padding:18px 0}}
+
+.status{display:grid;grid-template-columns:minmax(0,1fr)}
+.status>div{grid-area:1/1;min-width:0}
+.status>div[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.status>div[hidden]>*{opacity:0;transform:translateY(-8px)}
+@media(prefers-reduced-motion:no-preference){
+ .status>div[hidden]{transition:visibility 0s linear 140ms}
+ .status>div[hidden]>*{transition:opacity 125ms ease-in,transform 140ms ease-in}
+ .status>div:not([hidden])>*{animation:status-in 310ms cubic-bezier(.2,.8,.25,1) 130ms backwards}
+ .status>div:not([hidden])>p{animation-delay:175ms}
+ .status>div:not([hidden])>p+p{animation-delay:205ms}
+ .status>div:not([hidden])>a{animation-delay:235ms}
+ @keyframes status-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
 </style></head>
 <body><main><header><img src="/wrapped-mark.svg" width="40" height="40" alt="">Wrapped</header><svg class="visit" viewBox="0 0 300 180" aria-hidden="true" fill="none" stroke-linecap="round">
 <ellipse cx="153" cy="158" rx="131" ry="7" fill="#060510"/>
@@ -73,13 +87,13 @@ main:has(#checking:not([hidden])) .happy{animation:blink 2.8s ease-in-out infini
 
 </g>
 <path class="sound" d="M181 82l-2-10m-7 14-9-7m18 35-5 9" stroke="#ff9064" stroke-width="4"/>
-</svg><div aria-live="polite">
+</svg><div class="status" aria-live="polite" aria-atomic="true">
 <div id="checking" hidden><h1>Открываем <span>Wrapped</span></h1><p>Проверяем связь с сайтом…</p></div>
 <div id="help" hidden><h1>Нет связи <span>с Wrapped</span></h1>
 <p>Возможно, сайт недоступен в вашей сети или регионе. Попробуйте другую сеть или включите VPN, затем повторите проверку.</p>
 <p>Если это не помогло, попробуйте зайти позже.</p>
 <a id="again" href="/">Проверить ещё раз ↗</a></div></div>
-<noscript><p>Включите JavaScript для автоматической проверки.</p></noscript>
+<noscript><style>.status,.visit{display:none}</style><p>Включите JavaScript для автоматической проверки.</p></noscript>
 <footer>Итоги года для YouTube и Telegram<br><a id="direct" href="https://www.getwrapped.online/?via=github">Открыть напрямую</a> · <a href="/privacy.html">Конфиденциальность</a> · <a href="/terms.html">Условия</a></footer></main>
 <script>
 const target=new URL("https://www.getwrapped.online/");
