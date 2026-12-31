@@ -3,36 +3,66 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
-<title>Как открыть Wrapped</title>
+<meta name="google-site-verification" content="Rn7dbvwTvaKpsugQvjSe3DQ4-pNG7_qRmHE5F9udnu8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wrapped">
+<meta property="og:title" content="Wrapped — итоги года для YouTube и Telegram">
+<meta property="og:description" content="Wrapped превращает годовую статистику YouTube и Telegram в истории и карточки. Подключите свой канал через Google или введите публичный ник.">
+<meta property="og:url" content="https://getwrapped.online/">
+<meta property="og:image" content="https://getwrapped.online/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wrapped — итоги YouTube и Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getwrapped.online/share.png">
+<meta name="description" content="Wrapped превращает годовую статистику YouTube и Telegram в истории и карточки. Подключите свой канал через Google или введите публичный ник.">
+<title>Wrapped — итоги года для YouTube и Telegram</title>
+<link rel="icon" href="/wrapped-mark.svg">
+<link rel="canonical" href="https://getwrapped.online/">
+<style>
+[hidden]{display:none!important}a{margin-top:12px}footer a{color:#c8baff;display:inline;background:none;font:inherit;box-shadow:none;padding:0;text-decoration:underline}footer a:hover{background:none;color:white}#checking i{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{transform:rotate(45deg)}}@media(prefers-reduced-motion:reduce){#checking i{animation:none}}
+</style>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 90% 0%,#28233c,transparent 58%),#121117;color:#fff4dd;font:17px/1.5 system-ui,sans-serif}
 main{width:min(580px,88%);padding:48px 0}header{font-weight:900;font-size:23px;display:flex;gap:14px;align-items:center}
 i{font-style:normal;display:grid;place-items:center;color:#161420;background:#c1ff46;transform:rotate(9deg);width:35px;height:35px;border-radius:9px;box-shadow:-5px 3px #ab93ff}
 h1{font-size:clamp(38px,8vw,64px);letter-spacing:-.055em;line-height:1.04;margin:56px 0 24px}span{color:#baa7ff}p{color:#d5d0df;max-width:49ch}a{display:inline-flex;align-items:center;gap:22px;padding:14px 21px;background:#c1ff46;color:#161420;text-decoration:none;font-weight:800;border-radius:12px;box-shadow:0 4px #748e3d;margin:16px 0 38px}a:hover{background:#d6ff89}footer{border-top:1px solid #413c4e;padding-top:16px;font-size:14px;color:#b9b4c6}
 </style></head>
-<body><main><header><i>✦</i>Wrapped</header><div id="checking" hidden><h1>Открываем <span>Wrapped</span></h1><p>Проверяем соединение с getwrapped.online…</p></div><div id="help"><h1>Сайт <span>не открывается?</span></h1>
-<p>Возможно, доступ к Wrapped ограничен в вашей сети или регионе. Попробуйте переключиться на другую сеть или включить VPN.</p>
-<p>Если это не помогло, зайдите чуть позже.</p>
-</div><a href="https://getwrapped.online/">Открыть Wrapped <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
-<footer>getwrapped.online · Итоги YouTube и Telegram</footer></main><script>
-if(location.hostname === 'ytwrapped.github.io'){
-  const checking = document.getElementById('checking');
-  const help = document.getElementById('help');
-  checking.hidden = false;
-  help.hidden = true;
-  const img = new Image();
-  function fail(){
-    img.onload = img.onerror = null;
-    clearTimeout(timer);
-    checking.hidden = true;
-    help.hidden = false;
-  }
-  const timer = setTimeout(fail, 7000);
-  img.onerror = fail;
-  img.onload = () => {
-    clearTimeout(timer);
-    location.replace('https://getwrapped.online/');
-  };
-  img.src = 'https://getwrapped.online/wrapped-mark.svg?check=' + Date.now();
+<body><main><header><i>✦</i>Wrapped</header><div aria-live="polite">
+<div id="checking" hidden><h1>Открываем <span>Wrapped</span></h1><p>Проверяем связь с сайтом…</p></div>
+<div id="help" hidden><h1>Нет связи <span>с Wrapped</span></h1>
+<p>Возможно, сайт недоступен в вашей сети или регионе. Попробуйте другую сеть или включите VPN, затем повторите проверку.</p>
+<p>Если это не помогло, попробуйте зайти позже.</p>
+<a id="again" href="/">Проверить ещё раз ↗</a></div></div>
+<noscript><p>Включите JavaScript для автоматической проверки.</p></noscript>
+<footer>Итоги года для YouTube и Telegram<br><a id="direct" href="https://www.getwrapped.online/?via=github">Открыть напрямую</a> · <a href="/privacy.html">Конфиденциальность</a> · <a href="/terms.html">Условия</a></footer></main>
+<script>
+const target=new URL("https://www.getwrapped.online/");
+target.pathname=location.pathname==="/wrapped-access/"?"/":location.pathname;
+target.search=location.search;
+if(!target.search) target.search="?via=github";
+target.hash=location.hash;
+document.getElementById("direct").href=target.href;
+const help=document.getElementById("help"), checking=document.getElementById("checking");
+function check(){
+ checking.hidden=false;
+ help.hidden=true;
+ const probe=new Image();
+ const timeout=setTimeout(()=>finish(false),7000);
+ let done=false;
+ function finish(ok){
+  if(done)return;
+  done=true;
+  clearTimeout(timeout);
+  probe.onload=probe.onerror=null;
+  if(ok){location.replace(target.href);return}
+  checking.hidden=true;
+  help.hidden=false;
+ }
+ probe.onload=()=>finish(true);
+ probe.onerror=()=>finish(false);
+ probe.src=target.origin+"/wrapped-mark.svg?check="+Date.now();
 }
+document.getElementById("again").onclick=e=>{e.preventDefault();check()};
+check();
 </script></body></html>
