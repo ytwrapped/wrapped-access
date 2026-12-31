@@ -1,5 +1,7 @@
 # Wrapped ✦
 
+[Проверить соединение и перейти на сайт](https://ytwrapped.github.io/wrapped-access/)
+
 [Открыть итоги YouTube и Telegram →](https://getwrapped.online/)
 
 ### Сайт не открывается?
